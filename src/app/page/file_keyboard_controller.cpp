@@ -371,7 +371,7 @@ bool FileKeyboardController::folderKey(const KeyboardEvent& event) {
   const bool openInNewWindow = luciole::keybindMatches(K::OpenInNewWindow, event.sym, event.modifiers);
   if (openInNewTab || openInNewTabBackground || openInOtherPane || openInNewWindow) {
     const auto* entry = focused ? model.entry(*focused) : nullptr;
-    if (!event.repeat && !m_page.choosing() && entry != nullptr && entry->isFolderLink()) {
+    if (!event.repeat && !m_page.choosing() && entry != nullptr && (entry->isFolderLink() || entry->linksToDirectory)) {
       const auto command = openInOtherPane ? WorkspaceCommand::OpenOther
           : openInNewWindow                ? WorkspaceCommand::NewWindow
           : openInNewTabBackground
