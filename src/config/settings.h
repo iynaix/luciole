@@ -127,6 +127,7 @@ namespace luciole {
     RestoreLastWindow,
     SingleWindow,
     ShowHidden,
+    DimHidden,
     ShowBackups,
     AlwaysShowTabBar,
     CenterTabs,
@@ -297,6 +298,7 @@ namespace luciole {
     static constexpr PreferenceKey<bool> RestoreLastWindow{Id::RestoreLastWindow};
     static constexpr PreferenceKey<bool> SingleWindow{Id::SingleWindow};
     static constexpr PreferenceKey<bool> ShowHidden{Id::ShowHidden};
+    static constexpr PreferenceKey<bool> DimHidden{Id::DimHidden};
     static constexpr PreferenceKey<bool> ShowBackups{Id::ShowBackups};
     static constexpr PreferenceKey<bool> AlwaysShowTabBar{Id::AlwaysShowTabBar};
     static constexpr PreferenceKey<bool> CenterTabs{Id::CenterTabs};

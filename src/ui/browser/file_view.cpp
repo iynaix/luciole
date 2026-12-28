@@ -140,8 +140,8 @@ namespace {
       m_expander->setColor(itemContent(chosen, hover, ColorRole::OnSurfaceVariant));
       m_columns = columns;
       m_columnOrder = order;
-      m_icon->setOpacity(cut ? 0.4F : entry.hidden ? kHiddenIconOpacity : 1.0F);
-      const float textOpacity = entry.hidden && !selected ? kHiddenTextOpacity : 1.0F;
+      m_icon->setOpacity(cut ? 0.4F : (entry.hidden && presentation.dimHidden) ? kHiddenIconOpacity : 1.0F);
+      const float textOpacity = (entry.hidden && presentation.dimHidden) && !selected ? kHiddenTextOpacity : 1.0F;
       m_name->setOpacity(renaming ? 0.0F : textOpacity);
       m_parent->setOpacity(textOpacity);
       const bool directory = entry.type == luciole::FileType::Directory;
@@ -174,7 +174,7 @@ namespace {
                 ? std::string(folderItems)
                 : luciole::entryColumnText(entry, column, typeLabel, presentation.dateFormat, presentation.timeFormat)
         );
-        label->setOpacity(entry.hidden && !selected ? kHiddenTextOpacity : 1.0F);
+        label->setOpacity((entry.hidden && presentation.dimHidden) && !selected ? kHiddenTextOpacity : 1.0F);
         label->setColor(itemContent(chosen, hover, ColorRole::OnSurfaceVariant));
       }
       m_name->setColor(itemContent(chosen, hover, ColorRole::OnSurface));
@@ -320,8 +320,8 @@ namespace {
     ) {
       const bool chosen = selected && !renaming;
       const bool hover = hovered && !renaming;
-      m_icon->setOpacity(cut ? 0.4F : entry.hidden ? kHiddenIconOpacity : 1.0F);
-      const float textOpacity = entry.hidden && !selected ? kHiddenTextOpacity : 1.0F;
+      m_icon->setOpacity(cut ? 0.4F : (entry.hidden && presentation.dimHidden) ? kHiddenIconOpacity : 1.0F);
+      const float textOpacity = (entry.hidden && presentation.dimHidden) && !selected ? kHiddenTextOpacity : 1.0F;
       m_name->setOpacity(renaming ? 0.0F : textOpacity);
       for (auto* label : {m_parent, m_captions[0], m_captions[1], m_captions[2]}) {
         label->setOpacity(textOpacity);

@@ -1983,6 +1983,10 @@
     "dialog": {
       "title": "Settings - {page}"
     },
+    "dim-hidden": {
+      "hint": "Names starting with a dot",
+      "label": "Dim Hidden Files"
+    },
     "disk-usage-limit": {
       "hint": "Items Disk Usage scans; larger folders show a partial result",
       "label": "Disk Usage Limit"

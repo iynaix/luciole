@@ -384,6 +384,7 @@ void SettingsDialog::addViewsPage() {
   );
   card(i18n::tr("settings.card.files"));
   addBool(P::ShowHidden, i18n::tr("settings.show-hidden.label"), i18n::tr("settings.show-hidden.hint"));
+  addBool(P::DimHidden, i18n::tr("settings.dim-hidden.label"), i18n::tr("settings.dim-hidden.hint"));
   addBool(P::ShowBackups, i18n::tr("settings.show-backups.label"), i18n::tr("settings.show-backups.hint"));
   addBool(P::CalculateFolderSizes, i18n::tr("settings.folder-sizes.label"), i18n::tr("settings.folder-sizes.hint"));
   auto* limit = addChoice(

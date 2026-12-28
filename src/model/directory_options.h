@@ -46,6 +46,7 @@ namespace luciole {
     IconCaptions captions;
     bool showEmblems = true;
     bool selectionGutters = true; // Visible gaps between adjacent selected tiles.
+    bool dimHidden = true;
     FilenameTruncation filenameTruncation = FilenameTruncation::Middle;
     DateFormat dateFormat = DateFormat::Iso;
     TimeFormat timeFormat = TimeFormat::Hour24;
