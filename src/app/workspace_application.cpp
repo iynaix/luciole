@@ -308,6 +308,11 @@ void WorkspaceApplication::open(const luciole::InstanceRequest& request) {
       first = m_model.windows().at(window).active;
     } else {
       first = newTab(window, std::nullopt);
+
+      const auto settings = m_preferences.settings();
+      if (settings && settings->browser.alwaysUseSplitView) {
+        newPane(window, std::nullopt, PageSource::Folder);
+      }
     }
   }
   for (const auto& location : request.locations) {
@@ -1332,6 +1337,11 @@ void WorkspaceApplication::execute(
       if (!restored && !newTab(id, destination ? destination : page.location())) {
         m_hosts.at(id)->surface.close();
         page.workspaceError(i18n::tr("app.limit.tabs-window"));
+      }
+
+      const auto settings = m_preferences.settings();
+      if (settings && settings->browser.alwaysUseSplitView) {
+        newPane(id, std::nullopt, PageSource::Folder);
       }
     } else {
       page.workspaceError(i18n::tr("app.limit.tabs-window"));

@@ -2269,6 +2269,10 @@
       "hint": "Descending instead of ascending",
       "label": "Reverse Order"
     },
+    "split-view": {
+      "hint": "Starts in split view",
+      "label": "Always Use Split View"
+    },
     "start-folder": {
       "hint": "When the application suggests no folder",
       "home": "Home",

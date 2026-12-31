@@ -310,6 +310,7 @@ void SettingsDialog::addAppearancePage(bool compositorSupportsSSD) {
   }
   addBool(P::ShowFolderInTitle, i18n::tr("settings.folder-in-title.label"), i18n::tr("settings.folder-in-title.hint"));
   addBool(P::AlwaysShowTabBar, i18n::tr("settings.tab-bar.label"), i18n::tr("settings.tab-bar.hint"));
+  addBool(P::AlwaysUseSplitView, i18n::tr("settings.split-view.label"), i18n::tr("settings.split-view.hint"));
   addBool(P::CenterTabs, i18n::tr("settings.center-tabs.label"), i18n::tr("settings.center-tabs.hint"));
   addBool(P::AlwaysShowStatusBar, i18n::tr("settings.status-bar.label"), i18n::tr("settings.status-bar.hint"));
   addBool(P::ShowCloseButtons, i18n::tr("settings.close-buttons.label"), i18n::tr("settings.close-buttons.hint"));
